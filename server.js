@@ -1,6 +1,9 @@
 
+require("dotenv").config();
+
 const express = require("express");
 const cors = require("cors");
+const { MongoClient } = require("mongodb");
 
 const app = express();
 const PORT = 3000;
@@ -9,20 +12,53 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 
-// Homepage route
-app.get("/", (req, res) => {
-  res.send("After-School Lessons API is running!");
-});
+// MongoDB connection
+const client = new MongoClient(process.env.MONGODB_URI);
 
-// API test route
-app.get("/api", (req, res) => {
-  res.json({
-    message: "Welcome to the After-School Lessons API",
-    status: "Success"
-  });
-});
+async function startServer() {
+  try {
+    // Connect to MongoDB Atlas
+    await client.connect();
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
-});
+    console.log("Connected to MongoDB Atlas successfully!");
+
+    // Select database
+    const db = client.db("after_school_lessons");
+
+    // Make database available to routes
+    app.locals.db = db;
+
+    // Homepage route
+    app.get("/", (req, res) => {
+      res.send("After-School Lessons API is running!");
+    });
+
+    // Database health check
+    app.get("/api/health", async (req, res) => {
+      try {
+        await db.command({ ping: 1 });
+
+        res.json({
+          message: "Backend and MongoDB are connected!",
+          status: "Success"
+        });
+      } catch (error) {
+        res.status(500).json({
+          message: "Database connection failed",
+          status: "Error"
+        });
+      }
+    });
+
+    // Start server
+    app.listen(PORT, () => {
+      console.log(`Server is running on http://localhost:${PORT}`);
+    });
+
+  } catch (error) {
+    console.error("MongoDB connection error:", error.message);
+    process.exit(1);
+  }
+}
+
+startServer();
