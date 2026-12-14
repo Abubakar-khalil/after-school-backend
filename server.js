@@ -1,4 +1,4 @@
-```javascript
+
 require("dotenv").config();
 
 const express = require("express");
@@ -20,7 +20,6 @@ app.use((req, res, next) => {
 
   res.on("finish", () => {
     const duration = Date.now() - startTime;
-
     console.log(`Response: ${res.statusCode} - ${duration}ms`);
   });
 
@@ -31,26 +30,22 @@ app.use((req, res, next) => {
 app.use(cors());
 app.use(express.json());
 
-// Static image middleware
-app.use("/images", express.static(path.join(__dirname, "public", "images")));
+// Static Image Middleware
+app.use("/images", express.static(path.join(__dirname, "Public", "images")));
 
 // MongoDB connection
 const client = new MongoClient(process.env.MONGODB_URI);
 
 async function startServer() {
   try {
-    // Connect to MongoDB Atlas
     await client.connect();
 
     console.log("Connected to MongoDB Atlas successfully!");
 
-    // Select database
     const db = client.db("after_school_lessons");
-
-    // Make database available to routes
     app.locals.db = db;
 
-    // Lessons API routes
+    // API routes
     app.use("/api/lessons", lessonsRoutes);
     app.use("/api/bookings", bookingsRoutes);
 
@@ -76,7 +71,6 @@ async function startServer() {
       }
     });
 
-    // Start server
     app.listen(PORT, () => {
       console.log(`Server is running on port ${PORT}`);
     });
@@ -88,4 +82,3 @@ async function startServer() {
 }
 
 startServer();
-```
