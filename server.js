@@ -4,6 +4,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const { MongoClient } = require("mongodb");
+const lessonsRoutes = require("./routes/lessons");
 
 const app = express();
 const PORT = 3000;
@@ -27,6 +28,9 @@ async function startServer() {
 
     // Make database available to routes
     app.locals.db = db;
+
+    // Lessons API routes
+    app.use("/api/lessons", lessonsRoutes);
 
     // Homepage route
     app.get("/", (req, res) => {
@@ -56,7 +60,7 @@ async function startServer() {
     });
 
   } catch (error) {
-    console.error("MongoDB connection error:", error.message);
+    console.error("MongoDB connection error:", error);
     process.exit(1);
   }
 }
