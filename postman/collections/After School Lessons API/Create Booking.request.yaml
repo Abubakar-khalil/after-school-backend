@@ -1,0 +1,28 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/bookings
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"customerName\": \"Test Student\",\r
+
+    \  \"customerPhone\": \"07123456789\",\r
+
+    \  \"items\": [\r
+
+    \    {\r
+
+    \      \"subject\": \"Art\",\r
+
+    \      \"location\": \"Hendon\",\r
+
+    \      \"quantity\": 1\r
+
+    \    }\r
+
+    \  ]\r
+
+    }"
+order: 3000

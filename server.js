@@ -1,8 +1,9 @@
-
+```javascript
 require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 const { MongoClient } = require("mongodb");
 
 const lessonsRoutes = require("./routes/lessons");
@@ -20,9 +21,7 @@ app.use((req, res, next) => {
   res.on("finish", () => {
     const duration = Date.now() - startTime;
 
-    console.log(
-      `Response: ${res.statusCode} - ${duration}ms`
-    );
+    console.log(`Response: ${res.statusCode} - ${duration}ms`);
   });
 
   next();
@@ -31,6 +30,9 @@ app.use((req, res, next) => {
 // Other Middleware
 app.use(cors());
 app.use(express.json());
+
+// Static image middleware
+app.use("/images", express.static(path.join(__dirname, "public", "images")));
 
 // MongoDB connection
 const client = new MongoClient(process.env.MONGODB_URI);
@@ -76,7 +78,7 @@ async function startServer() {
 
     // Start server
     app.listen(PORT, () => {
-      console.log(`Server is running on http://localhost:${PORT}`);
+      console.log(`Server is running on port ${PORT}`);
     });
 
   } catch (error) {
@@ -86,3 +88,4 @@ async function startServer() {
 }
 
 startServer();
+```

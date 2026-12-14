@@ -1,0 +1,9 @@
+$kind: http-request
+name: Update Lesson Price.
+description: ""
+url: http://localhost:3000/api/lessons/6b1f656e1e9d6ff60ee89cd1
+method: PUT
+body:
+  type: json
+  content: "{\r\n  \"price\": 110\r\n}"
+order: 2000
