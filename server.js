@@ -5,6 +5,7 @@ const express = require("express");
 const cors = require("cors");
 const { MongoClient } = require("mongodb");
 const lessonsRoutes = require("./routes/lessons");
+const bookingsRoutes = require("./routes/bookings");
 
 const app = express();
 const PORT = 3000;
@@ -31,6 +32,7 @@ async function startServer() {
 
     // Lessons API routes
     app.use("/api/lessons", lessonsRoutes);
+    app.use("/api/bookings", bookingsRoutes);
 
     // Homepage route
     app.get("/", (req, res) => {
