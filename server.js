@@ -4,13 +4,31 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const { MongoClient } = require("mongodb");
+
 const lessonsRoutes = require("./routes/lessons");
 const bookingsRoutes = require("./routes/bookings");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-// Middleware
+// Logger Middleware
+app.use((req, res, next) => {
+  const startTime = Date.now();
+
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl}`);
+
+  res.on("finish", () => {
+    const duration = Date.now() - startTime;
+
+    console.log(
+      `Response: ${res.statusCode} - ${duration}ms`
+    );
+  });
+
+  next();
+});
+
+// Other Middleware
 app.use(cors());
 app.use(express.json());
 
