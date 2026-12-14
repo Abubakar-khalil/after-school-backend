@@ -1,0 +1,99 @@
+{
+  "info": {
+    "_postman_id": "0b204737-3bca-4c26-912e-758b0a39fcce",
+    "name": "After School Lessons API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50475894",
+    "_collection_link": "https://go.postman.co/collection/50475894-0b204737-3bca-4c26-912e-758b0a39fcce?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get All Lessons",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/lessons",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "lessons"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Lesson Price.",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"price\": 110\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/lessons/6b1f656e1e9d6ff60ee89cd1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "lessons",
+            "6b1f656e1e9d6ff60ee89cd1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Booking",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"customerName\": \"Test Student\",\r\n  \"customerPhone\": \"07123456789\",\r\n  \"items\": [\r\n    {\r\n      \"subject\": \"Art\",\r\n      \"location\": \"Hendon\",\r\n      \"quantity\": 1\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/bookings",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "bookings"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
