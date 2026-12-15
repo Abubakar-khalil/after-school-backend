@@ -26,7 +26,7 @@ router.post("/", async (req, res) => {
 
     await session.withTransaction(async () => {
       const lessonsCollection = db.collection("lessons");
-      const bookingsCollection = db.collection("bookings");
+      const bookingsCollection = db.collection("orders");
 
       const confirmedItems = [];
       let total = 0;
